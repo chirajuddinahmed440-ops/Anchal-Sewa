@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>अंचल सेवा | आपके क्षेत्र की सेवाएँ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav><strong>अंचल सेवा</strong><span>आपके अपने क्षेत्र की सेवाएँ</span></nav>
+    <div class="intro">
+      <p class="eyebrow">स्थानीय सेवाएँ, एक ही जगह</p>
+      <h1>अपने आसपास भरोसेमंद सेवा खोजें</h1>
+      <p>घर, मरम्मत, सफाई और रोज़मर्रा की ज़रूरतों के लिए स्थानीय सेवा प्रदाता खोजें।</p>
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="कौन-सी सेवा चाहिए?">
+        <button id="searchButton">खोजें</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>लोकप्रिय सेवाएँ</h2>
+      <div class="categories">
+        <button class="category" data-category="इलेक्ट्रिशियन">⚡ इलेक्ट्रिशियन</button>
+        <button class="category" data-category="प्लंबर">🔧 प्लंबर</button>
+        <button class="category" data-category="सफाई">🧹 सफाई</button>
+        <button class="category" data-category="ब्यूटी">✂️ ब्यूटी</button>
+      </div>
+    </section>
+    <section>
+      <h2>सेवा प्रदाता</h2>
+      <div id="providerList" class="cards">
+        <article class="card" data-name="राजू इलेक्ट्रिशियन" data-category="इलेक्ट्रिशियन">
+          <div class="avatar">⚡</div><h3>राजू इलेक्ट्रिशियन</h3>
+          <p>घरेलू वायरिंग और बिजली की मरम्मत</p><span>डेमो प्रोफ़ाइल</span>
+        </article>
+        <article class="card" data-name="मोहन प्लंबर" data-category="प्लंबर">
+          <div class="avatar">🔧</div><h3>मोहन प्लंबर</h3>
+          <p>नल, पाइप और पानी की टंकी की मरम्मत</p><span>डेमो प्रोफ़ाइल</span>
+        </article>
+        <article class="card" data-name="सीमा सफाई सेवा" data-category="सफाई">
+          <div class="avatar">🧹</div><h3>सीमा सफाई सेवा</h3>
+          <p>घर और दुकान की सफाई</p><span>डेमो प्रोफ़ाइल</span>
+        </article>
+      </div>
+      <p id="emptyMessage" class="empty" hidden>कोई मिलती-जुलती सेवा नहीं मिली।</p>
+    </section>
+    <p class="notice">यह एक शुरुआती डेमो वेबसाइट है। इसमें अभी वास्तविक लॉगिन, बुकिंग, भुगतान या डेटाबेस कनेक्शन नहीं है।</p>
+  </main>
+  <footer>© 2026 अंचल सेवा</footer>
+  <script src="script.js"></script>
+</body>
+</html>
