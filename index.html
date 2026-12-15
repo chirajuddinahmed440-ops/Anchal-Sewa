@@ -1,55 +1,81 @@
 <!doctype html>
 <html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>अंचल सेवा | आपके क्षेत्र की सेवाएँ</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b6b53">
+<title>Anchal Sewa | आपके आसपास की भरोसेमंद सेवाएँ</title>
+<style>
+:root{--green:#0b6b53;--deep:#084b3d;--mint:#e9f7f1;--ink:#172b26;--muted:#63756f;--line:#e2ebe6;--paper:#f7faf8;--white:#fff;--gold:#f5b942}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+header{background:linear-gradient(120deg,var(--deep),var(--green));color:white;padding:18px 16px 34px}
+.wrap{max-width:980px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;font-size:22px;letter-spacing:.2px}.brand span{color:#b8f0d6}.tag{font-size:12px;color:#d6f5e7}
+.hero{padding:32px 0 8px}.hero h1{font-size:clamp(27px,6vw,43px);line-height:1.18;margin:0 0 10px}.hero p{margin:0;color:#d8eee5;font-size:15px}
+.searchbox{margin-top:22px;background:white;border-radius:14px;padding:7px;display:flex;gap:8px;box-shadow:0 10px 28px #003d302b}
+.searchbox input{border:0;outline:0;min-width:0;flex:1;padding:12px;font-size:15px;color:var(--ink)}
+button{font:inherit;cursor:pointer}.searchbox button,.primary{border:0;background:var(--green);color:white;border-radius:10px;padding:11px 17px;font-weight:700}
+main{padding:24px 16px 50px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:4px 0 14px}.sectionhead h2{font-size:20px;margin:0}.sectionhead small{color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{background:white;border:1px solid var(--line);border-radius:13px;padding:14px 6px;text-align:center;color:var(--ink);font-weight:650;min-height:94px}
+.cat .emoji{font-size:25px;display:block;margin-bottom:5px}.cat.active{border-color:var(--green);background:var(--mint);color:var(--deep);box-shadow:0 0 0 1px var(--green) inset}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 12px}.toolbar h2{font-size:20px;margin:0}.clear{border:0;background:transparent;color:var(--green);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;gap:12px;align-items:flex-start}
+.avatar{width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:25px}
+.card h3{font-size:16px;margin:0 0 3px}.meta{font-size:12px;color:var(--muted)}.price{font-weight:800;color:var(--deep);margin:8px 0}.book{border:1px solid var(--green);background:white;color:var(--green);border-radius:9px;padding:8px 12px;font-weight:700}
+.empty{display:none;background:white;border:1px dashed #b8c9c0;padding:24px;text-align:center;border-radius:14px;color:var(--muted)}
+.note{margin-top:22px;background:#fff8e8;border:1px solid #f4dfae;border-radius:12px;padding:13px;color:#71521a;font-size:13px}
+footer{text-align:center;color:var(--muted);padding:22px 16px;border-top:1px solid var(--line);font-size:13px}
+dialog{border:0;border-radius:16px;padding:0;width:min(92vw,430px);box-shadow:0 18px 60px #0004}dialog::backdrop{background:#0b201b99}.modal{padding:20px}.modal h2{margin:0 0 6px}.modal p{color:var(--muted);font-size:13px;margin:0 0 15px}.modal label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}.modal input,.modal textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}.modal textarea{min-height:75px}.actions{display:flex;gap:9px;margin-top:15px}.secondary{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 15px}
+@media(max-width:560px){.categories{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.hero{padding-top:25px}.searchbox button{padding:10px 12px}}
+</style>
 </head>
 <body>
-  <header class="hero">
-    <nav><strong>अंचल सेवा</strong><span>आपके अपने क्षेत्र की सेवाएँ</span></nav>
-    <div class="intro">
-      <p class="eyebrow">स्थानीय सेवाएँ, एक ही जगह</p>
-      <h1>अपने आसपास भरोसेमंद सेवा खोजें</h1>
-      <p>घर, मरम्मत, सफाई और रोज़मर्रा की ज़रूरतों के लिए स्थानीय सेवा प्रदाता खोजें।</p>
-      <div class="search">
-        <input id="searchInput" type="search" placeholder="कौन-सी सेवा चाहिए?">
-        <button id="searchButton">खोजें</button>
-      </div>
-    </div>
-  </header>
-  <main>
-    <section>
-      <h2>लोकप्रिय सेवाएँ</h2>
-      <div class="categories">
-        <button class="category" data-category="इलेक्ट्रिशियन">⚡ इलेक्ट्रिशियन</button>
-        <button class="category" data-category="प्लंबर">🔧 प्लंबर</button>
-        <button class="category" data-category="सफाई">🧹 सफाई</button>
-        <button class="category" data-category="ब्यूटी">✂️ ब्यूटी</button>
-      </div>
-    </section>
-    <section>
-      <h2>सेवा प्रदाता</h2>
-      <div id="providerList" class="cards">
-        <article class="card" data-name="राजू इलेक्ट्रिशियन" data-category="इलेक्ट्रिशियन">
-          <div class="avatar">⚡</div><h3>राजू इलेक्ट्रिशियन</h3>
-          <p>घरेलू वायरिंग और बिजली की मरम्मत</p><span>डेमो प्रोफ़ाइल</span>
-        </article>
-        <article class="card" data-name="मोहन प्लंबर" data-category="प्लंबर">
-          <div class="avatar">🔧</div><h3>मोहन प्लंबर</h3>
-          <p>नल, पाइप और पानी की टंकी की मरम्मत</p><span>डेमो प्रोफ़ाइल</span>
-        </article>
-        <article class="card" data-name="सीमा सफाई सेवा" data-category="सफाई">
-          <div class="avatar">🧹</div><h3>सीमा सफाई सेवा</h3>
-          <p>घर और दुकान की सफाई</p><span>डेमो प्रोफ़ाइल</span>
-        </article>
-      </div>
-      <p id="emptyMessage" class="empty" hidden>कोई मिलती-जुलती सेवा नहीं मिली।</p>
-    </section>
-    <p class="notice">यह एक शुरुआती डेमो वेबसाइट है। इसमें अभी वास्तविक लॉगिन, बुकिंग, भुगतान या डेटाबेस कनेक्शन नहीं है।</p>
-  </main>
-  <footer>© 2026 अंचल सेवा</footer>
-  <script src="script.js"></script>
-</body>
-</html>
+<header><div class="wrap">
+ <div class="top"><div class="brand">🌿 Anchal <span>Sewa</span></div><div class="tag">आपके अपने क्षेत्र की सेवाएँ</div></div>
+ <div class="hero"><h1>आपकी जरूरत की सेवा,<br>अब आपके आसपास</h1><p>घर और रोज़मर्रा के कामों के लिए स्थानीय सेवा खोजें।</p>
+  <form class="searchbox" id="searchForm"><input id="searchInput" type="search" placeholder="जैसे: प्लंबर, बिजली, सफाई..." aria-label="सेवा खोजें"><button type="submit">खोजें</button></form>
+ </div>
+</div></header>
+<main class="wrap">
+ <div class="sectionhead"><h2>सेवा चुनें</h2><small>किस तरह की मदद चाहिए?</small></div>
+ <div class="categories" id="categories">
+  <button class="cat active" data-cat="सभी"><span class="emoji">✨</span>सभी सेवाएँ</button>
+  <button class="cat" data-cat="इलेक्ट्रिशियन"><span class="emoji">💡</span>इलेक्ट्रिशियन</button>
+  <button class="cat" data-cat="प्लंबर"><span class="emoji">🔧</span>प्लंबर</button>
+  <button class="cat" data-cat="सफाई"><span class="emoji">🧹</span>सफाई</button>
+  <button class="cat" data-cat="ब्यूटी"><span class="emoji">💇</span>ब्यूटी सेवा</button>
+  <button class="cat" data-cat="मरम्मत"><span class="emoji">🛠️</span>मरम्मत</button>
+  <button class="cat" data-cat="ट्यूशन"><span class="emoji">📚</span>ट्यूशन</button>
+  <button class="cat" data-cat="डिलीवरी"><span class="emoji">📦</span>डिलीवरी</button>
+ </div>
+ <div class="toolbar"><h2 id="resultTitle">लोकप्रिय सेवाएँ</h2><button class="clear" id="clearBtn" type="button">फिल्टर हटाएँ</button></div>
+ <div class="cards" id="cards">
+  <article class="card" data-cat="इलेक्ट्रिशियन" data-search="इलेक्ट्रिशियन बिजली पंखा लाइट वायरिंग"><div class="avatar">💡</div><div><h3>इलेक्ट्रिशियन सेवा</h3><div class="meta">बिजली, पंखा और लाइट की मरम्मत</div><div class="price">शुरुआती शुल्क: ₹199</div><button class="book" data-service="इलेक्ट्रिशियन सेवा">बुकिंग पूछें</button></div></article>
+  <article class="card" data-cat="प्लंबर" data-search="प्लंबर नल पाइप पानी लीकेज"><div class="avatar">🔧</div><div><h3>प्लंबर सेवा</h3><div class="meta">नल, पाइप और पानी की समस्या</div><div class="price">शुरुआती शुल्क: ₹199</div><button class="book" data-service="प्लंबर सेवा">बुकिंग पूछें</button></div></article>
+  <article class="card" data-cat="सफाई" data-search="सफाई घर बाथरूम किचन क्लीनिंग"><div class="avatar">🧹</div><div><h3>घर की सफाई</h3><div class="meta">कमरा, किचन और बाथरूम सफाई</div><div class="price">शुरुआती शुल्क: ₹299</div><button class="book" data-service="घर की सफाई">बुकिंग पूछें</button></div></article>
+  <article class="card" data-cat="ब्यूटी" data-search="ब्यूटी पार्लर हेयर कट मेकअप"><div class="avatar">💇</div><div><h3>ब्यूटी सेवा</h3><div class="meta">हेयर कट और बेसिक ब्यूटी सेवा</div><div class="price">शुरुआती शुल्क: ₹249</div><button class="book" data-service="ब्यूटी सेवा">बुकिंग पूछें</button></div></article>
+  <article class="card" data-cat="मरम्मत" data-search="मरम्मत फर्नीचर दरवाजा घर रिपेयर"><div class="avatar">🛠️</div><div><h3>घर की छोटी मरम्मत</h3><div class="meta">दरवाजा, फर्नीचर और अन्य काम</div><div class="price">शुरुआती शुल्क: ₹199</div><button class="book" data-service="घर की छोटी मरम्मत">बुकिंग पूछें</button></div></article>
+  <article class="card" data-cat="ट्यूशन" data-search="ट्यूशन पढ़ाई शिक्षक होम ट्यूटर"><div class="avatar">📚</div><div><h3>होम ट्यूशन</h3><div class="meta">बच्चों के लिए पढ़ाई में मदद</div><div class="price">शुल्क बातचीत से तय होगा</div><button class="book" data-service="होम ट्यूशन">बुकिंग पूछें</button></div></article>
+  <article class="card" data-cat="डिलीवरी" data-search="डिलीवरी सामान पिकअप पहुंचाना"><div class="avatar">📦</div><div><h3>लोकल डिलीवरी</h3><div class="meta">स्थानीय सामान पहुँचाने में मदद</div><div class="price">शुल्क दूरी के अनुसार</div><button class="book" data-service="लोकल डिलीवरी">बुकिंग पूछें</button></div></article>
+ </div>
+ <div class="empty" id="empty">इस खोज से मिलती-जुलती सेवा नहीं मिली। दूसरा शब्द लिखकर देखें।</div>
+ <div class="note"><strong>ध्यान दें:</strong> अभी यह शुरुआती वेबसाइट नमूना है। यहाँ दिखाए गए शुल्क और सेवाएँ उदाहरण हैं; वास्तविक सेवा प्रदाता, उपलब्धता और बुकिंग की पुष्टि अभी जुड़ी नहीं है।</div>
+</main>
+<footer>© <span id="year"></span> Anchal Sewa · स्थानीय सेवाओं को जोड़ने की एक पहल</footer>
+<dialog id="bookingDialog"><form method="dialog" class="modal" id="bookingForm"><h2>सेवा के लिए पूछताछ</h2><p id="chosenService">चुनी गई सेवा</p><label for="customerName">आपका नाम</label><input id="customerName" required placeholder="अपना नाम लिखें"><label for="customerPhone">मोबाइल नंबर</label><input id="customerPhone" required inputmode="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का नंबर"><label for="customerArea">आपका इलाका</label><input id="customerArea" required placeholder="गाँव / शहर / इलाका"><label for="customerNote">काम की जानकारी</label><textarea id="customerNote" placeholder="किस तरह की मदद चाहिए?"></textarea><div class="actions"><button class="primary" type="submit">जानकारी देखें</button><button class="secondary" type="button" id="closeDialog">बंद करें</button></div><p id="formFeedback" aria-live="polite"></p></form></dialog>
+<script>
+const cards=[...document.querySelectorAll('.card')], cats=[...document.querySelectorAll('.cat')], input=document.getElementById('searchInput'), empty=document.getElementById('empty'), title=document.getElementById('resultTitle');
+let active='सभी';
+function filter(){const q=input.value.trim().toLocaleLowerCase('hi');let count=0;cards.forEach(card=>{const matchCat=active==='सभी'||card.dataset.cat===active;const hay=(card.dataset.search+' '+card.innerText).toLocaleLowerCase('hi');const matchText=!q||hay.includes(q);const show=matchCat&&matchText;card.style.display=show?'flex':'none';if(show)count++});empty.style.display=count?'none':'block';title.textContent=q?'खोज के परिणाम':active==='सभी'?'लोकप्रिय सेवाएँ':active+' सेवाएँ'}
+cats.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.cat;cats.forEach(c=>c.classList.toggle('active',c===btn));filter()}));
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();filter()});
+input.addEventListener('input',filter);
+document.getElementById('clearBtn').addEventListener('click',()=>{active='सभी';input.value='';cats.forEach(c=>c.classList.toggle('active',c.dataset.cat==='सभी'));filter()});
+const dlg=document.getElementById('bookingDialog'), chosen=document.getElementById('chosenService');
+document.querySelectorAll('.book').forEach(btn=>btn.addEventListener('click',()=>{chosen.textContent=btn.dataset.service+' — यह अभी केवल पूछताछ फॉर्म का नमूना है।';document.getElementById('formFeedback').textContent='';dlg.showModal()}));
+document.getElementById('closeDialog').addEventListener('click',()=>dlg.close());
+document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formFeedback').textContent='फॉर्म का नमूना भर गया है। वास्तविक बुकिंग भेजने की सुविधा अभी सक्रिय नहीं है।';});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
