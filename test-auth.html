@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anchal Sewa - Login Test</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 25px;
+    }
+    .box {
+      max-width: 420px;
+      margin: 30px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px #0001;
+    }
+    h2 { color: #087443; text-align: center; }
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      margin: 9px 0;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    input { border: 1px solid #ccc; }
+    button {
+      border: 0;
+      background: #087443;
+      color: white;
+      cursor: pointer;
+    }
+    .secondary { background: #334155; }
+    #message {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Anchal Sewa</h2>
+    <p style="text-align:center">Account Login / Registration</p>
+
+    <input id="name" type="text" placeholder="पूरा नाम (नए अकाउंट के लिए)">
+    <input id="email" type="email" placeholder="Email address">
+    <input id="password" type="password" placeholder="Password (कम से कम 6 अक्षर)">
+
+    <button onclick="signUp()">नया अकाउंट बनाएँ</button>
+    <button class="secondary" onclick="signIn()">Login करें</button>
+    <button class="secondary" onclick="signOut()">Logout करें</button>
+
+    <div id="message">Supabase से कनेक्शन तैयार हो रहा है...</div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://sroyjcltecpgkljgsaqd.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_7FoWvL6U44ntp5bD4Jmq7g_GPVSMJvd";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const message = document.getElementById("message");
+
+    function show(text) {
+      message.textContent = text;
+    }
+
+    async function signUp() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!name || !email || password.length < 6) {
+        show("कृपया नाम, सही Email और कम से कम 6 अक्षर का Password भरें।");
+        return;
+      }
+
+      show("अकाउंट बनाया जा रहा है...");
+
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: name }
+        }
+      });
+
+      if (error) {
+        show("Signup Error: " + error.message);
+        return;
+      }
+
+      if (data.session) {
+        show("अकाउंट बन गया और Login हो गया। Email: " + data.user.email);
+      } else {
+        show("अकाउंट बनाने का अनुरोध सफल हुआ। कृपया अपने Email में confirmation link देखें, फिर Login करें।");
+      }
+    }
+
+    async function signIn() {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!email || !password) {
+        show("Email और Password भरें।");
+        return;
+      }
+
+      show("Login हो रहा है...");
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        show("Login Error: " + error.message);
+        return;
+      }
+
+      show("Login सफल!\nEmail: " + data.user.email);
+    }
+
+    async function signOut() {
+      const { error } = await supabaseClient.auth.signOut();
+
+      if (error) {
+        show("Logout Error: " + error.message);
+        return;
+      }
+
+      show("आप Logout हो गए हैं।");
+    }
+
+    async function checkLogin() {
+      const { data, error } = await supabaseClient.auth.getSession();
+
+      if (error) {
+        show("Connection Error: " + error.message);
+      } else if (data.session) {
+        show("पहले से Login हैं: " + data.session.user.email);
+      } else {
+        show("Supabase कनेक्शन तैयार है। आप Signup या Login कर सकते हैं।");
+      }
+    }
+
+    checkLogin();
+  </script>
+</body>
+</html>
