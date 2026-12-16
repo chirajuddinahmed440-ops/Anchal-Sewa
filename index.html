@@ -1,64 +1,201 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anchal Sewa | आपकी सेवाएँ, आपके आसपास</title>
-<style>
-:root{--ink:#18332c;--green:#176b50;--mint:#eaf5ef;--gold:#f2b84b;--muted:#66756f;--line:#dce7e1;--paper:#fbfdfb}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--paper)}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.wrap{max-width:1100px;margin:auto;padding:16px}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:22px;font-weight:850;color:var(--green)}.brand span{color:#d18c18}
-button,.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.btn.secondary{background:#edf4f0;color:var(--green);border:1px solid var(--line)}button.gold{background:var(--gold);color:#26352e}
-.hero{background:linear-gradient(130deg,#e9f5ed,#fff7e8);padding:42px 16px}.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px}.hero p{color:var(--muted);max-width:680px;line-height:1.6}
-.panel,.provider,.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #153d2b0b}
-.search{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;font-weight:700}.field input,.field select,textarea{width:100%;border:1px solid #cbd9d1;border-radius:10px;padding:12px;font:inherit;background:white;color:var(--ink)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.section{padding:28px 16px}.section h2{margin:0 0 14px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid var(--line);background:white;color:var(--green);border-radius:999px;padding:8px 13px;cursor:pointer}.chip.active{background:var(--green);color:white}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.provider h3{margin:4px 0}.provider p{color:var(--muted);margin:7px 0}.rating{color:#a66b00;font-weight:800}.tag{font-size:12px;background:var(--mint);color:var(--green);padding:5px 8px;border-radius:999px;display:inline-block}
-.note{font-size:13px;color:var(--muted);line-height:1.55}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#10251dcc;display:grid;place-items:center;padding:16px;z-index:10}.modalbox{background:white;border-radius:18px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{background:#edf4f0;color:var(--ink);padding:6px 11px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}.status{padding:12px;border-radius:10px;background:#fff6df;color:#684b0c;margin-top:12px;font-size:13px}
-footer{border-top:1px solid var(--line);padding:24px 16px;color:var(--muted);font-size:13px}
-@media(max-width:760px){.search{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
-@media(max-width:430px){.search{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>आँचल सेवा | Anchal Sewa</title>
+  <meta name="description" content="अपने इलाके में भरोसेमंद लोकल सर्विस प्रोवाइडर खोजें।">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--green:#087f5b;--dark:#12372d;--muted:#64748b;--bg:#f4f8f6;--line:#e2e8f0}
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:#172b24}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .nav{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-size:21px;font-weight:800;color:var(--green)}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+    button{border:0;border-radius:10px;padding:11px 16px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}
+    button.secondary{background:#e7f4ef;color:var(--green);border:1px solid #c8e6da}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .wrap{max-width:1100px;margin:auto;padding:24px 18px}
+    .hero{background:linear-gradient(130deg,#e4f6ed,#f8fcfa);border:1px solid #d6eee2;border-radius:20px;padding:30px 24px}
+    h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px;color:var(--dark)}
+    .hero p{color:#49645a;line-height:1.6;margin:0 0 20px}
+    .search{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+    input,select{width:100%;padding:12px;border:1px solid #cbd5d1;border-radius:10px;background:white;font-size:15px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:28px 0 14px}
+    h2{font-size:22px;margin:0;color:var(--dark)}.muted{color:var(--muted);font-size:13px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 3px 12px #163c2a08}
+    .avatar{width:46px;height:46px;border-radius:13px;background:#e4f5ed;display:grid;place-items:center;font-size:23px;margin-bottom:12px}
+    .card h3{margin:0 0 5px;font-size:18px}.tag{display:inline-block;background:#edf7f2;color:#087f5b;border-radius:30px;padding:5px 9px;font-size:12px;margin:8px 0}
+    .card p{font-size:14px;color:#64748b;line-height:1.5;min-height:40px}
+    .card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .empty{background:#fff;border:1px dashed #b8c9c1;padding:25px;border-radius:14px;color:var(--muted);text-align:center}
+    footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px}
+    .status{font-size:13px;color:var(--green);margin-top:10px;overflow-wrap:anywhere}
+    .modal{position:fixed;inset:0;background:#10251dcc;display:grid;place-items:center;padding:18px;z-index:10}
+    .modal.hidden{display:none}.dialog{background:#fff;width:min(100%,430px);border-radius:18px;padding:23px;position:relative}
+    .close{position:absolute;right:14px;top:12px;background:#edf2ef;color:#345448;padding:7px 11px}
+    .dialog h2{margin:5px 35px 10px 0}.dialog p{color:var(--muted);line-height:1.5;font-size:14px}
+    .google{width:100%;background:#fff;color:#26352e;border:1px solid #cbd5d1;margin:10px 0}
+    .note{font-size:12px;color:var(--muted)}
+    @media(max-width:650px){.search{grid-template-columns:1fr}.nav{align-items:flex-start}.nav-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.nav-actions button{padding:9px 11px}.wrap{padding:17px 13px}.hero{padding:23px 17px}}
+  </style>
 </head>
 <body>
-<header><div class="wrap"><nav><div class="brand">Anchal <span>Sewa</span></div><div class="actions" style="margin:0"><button class="secondary" onclick="openModal('providerLogin')">प्रोवाइडर लॉगिन</button><button onclick="openModal('customerLogin')">लॉगिन / साइन अप</button></div></nav></div></header>
-<section class="hero"><div class="wrap">
-<h1>आपकी जरूरत की सेवा, आपके आसपास</h1><p>अपने इलाके में भरोसेमंद सर्विस प्रोवाइडर खोजें। प्रोफाइल, रेटिंग और रिव्यू देखकर अपनी पसंद का प्रोवाइडर चुनें।</p>
-<div class="panel">
-<div class="search">
-<div class="field"><label>राज्य</label><input id="state" placeholder="जैसे: Assam"></div>
-<div class="field"><label>जिला</label><input id="district" placeholder="जैसे: Barpeta"></div>
-<div class="field"><label>PIN कोड</label><input id="pin" inputmode="numeric" maxlength="6" placeholder="6 अंकों का PIN"></div>
-<div class="field"><label>कौन-सी सेवा चाहिए?</label><select id="service"><option value="">सभी सेवाएँ</option><option>प्लंबर</option><option>इलेक्ट्रीशियन</option><option>बढ़ई</option><option>AC / फ्रिज रिपेयर</option><option>पेंटर</option><option>क्लीनिंग</option></select></div>
+<header>
+  <div class="nav">
+    <div class="brand">आँचल सेवा <small>आपके शहर की भरोसेमंद सेवाएँ</small></div>
+    <div class="nav-actions">
+      <button class="secondary" onclick="openLogin()">ग्राहक लॉगिन</button>
+      <button onclick="openProviderInfo()">प्रोवाइडर बनें</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>ज़रूरत की सेवा, आपके अपने इलाके में</h1>
+    <p>प्लंबर, इलेक्ट्रीशियन, कारपेंटर और अन्य स्थानीय सेवा प्रदाताओं को खोजें। बुकिंग सुविधा अभी तैयार की जा रही है।</p>
+    <div class="search">
+      <input id="serviceSearch" placeholder="कौन-सी सेवा चाहिए? जैसे प्लंबर">
+      <input id="areaSearch" placeholder="शहर, जिला या PIN कोड">
+      <button onclick="searchProviders()">खोजें</button>
+    </div>
+    <div id="searchMessage" class="status" aria-live="polite"></div>
+  </section>
+
+  <div class="section-head">
+    <div><h2>लोकप्रिय सेवाएँ</h2><div class="muted">डेमो सूची — लाइव प्रोवाइडर डेटा अभी जोड़ा जाना बाकी है</div></div>
+  </div>
+  <section class="cards" id="providerCards">
+    <article class="card" data-service="प्लंबर plumbing" data-area="गुवाहाटी असम 781001">
+      <div class="avatar">🔧</div><h3>प्लंबर सेवा</h3><span class="tag">प्लंबर</span>
+      <p>पानी के पाइप, नल और लीकेज की मरम्मत।</p><div class="card-foot"><span class="muted">गुवाहाटी, असम</span><button class="secondary" onclick="bookingNotice()">विवरण</button></div>
+    </article>
+    <article class="card" data-service="इलेक्ट्रीशियन electrician" data-area="गुवाहाटी असम 781005">
+      <div class="avatar">💡</div><h3>इलेक्ट्रीशियन</h3><span class="tag">इलेक्ट्रिकल</span>
+      <p>घर की वायरिंग, स्विच और बिजली संबंधी काम।</p><div class="card-foot"><span class="muted">गुवाहाटी, असम</span><button class="secondary" onclick="bookingNotice()">विवरण</button></div>
+    </article>
+    <article class="card" data-service="बढ़ई carpenter" data-area="जोरहाट असम 785001">
+      <div class="avatar">🪚</div><h3>बढ़ई सेवा</h3><span class="tag">कारपेंटर</span>
+      <p>फर्नीचर की मरम्मत और लकड़ी का काम।</p><div class="card-foot"><span class="muted">जोरहाट, असम</span><button class="secondary" onclick="bookingNotice()">विवरण</button></div>
+    </article>
+    <article class="card" data-service="एसी फ्रिज रिपेयर ac refrigerator" data-area="डिब्रूगढ़ असम 786001">
+      <div class="avatar">❄️</div><h3>AC / फ्रिज रिपेयर</h3><span class="tag">रिपेयर</span>
+      <p>एयर कंडीशनर और फ्रिज की जाँच व मरम्मत।</p><div class="card-foot"><span class="muted">डिब्रूगढ़, असम</span><button class="secondary" onclick="bookingNotice()">विवरण</button></div>
+    </article>
+  </section>
+  <div id="noResults" class="empty" style="display:none;margin-top:14px">इस खोज से मेल खाने वाली डेमो सेवा नहीं मिली।</div>
+  <div id="authStatus" class="status" aria-live="polite"></div>
+</main>
+
+<footer>© Anchal Sewa — स्थानीय सेवाओं को एक मंच पर लाने की पहल।</footer>
+
+<div id="loginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="dialog">
+    <button class="close" onclick="closeLogin()" aria-label="बंद करें">✕</button>
+    <h2 id="loginTitle">ग्राहक लॉगिन</h2>
+    <p>Google अकाउंट से लॉगिन करके आगे बढ़ें। Google से लौटने पर आपकी लॉगिन स्थिति जाँची जाएगी।</p>
+    <button class="google" id="googleButton" onclick="googleLogin()">Google से जारी रखें</button>
+    <p class="note">लॉगिन के लिए Supabase और Google OAuth सेटिंग सक्रिय होनी चाहिए।</p>
+    <div id="loginMessage" class="status" aria-live="polite"></div>
+  </div>
 </div>
-<div class="actions"><button onclick="searchProviders()">सर्विस खोजें</button><button class="secondary" onclick="useLocation()">मेरी वर्तमान लोकेशन इस्तेमाल करें</button><button class="secondary" onclick="clearSearch()">रीसेट</button></div>
-<p id="locationStatus" class="note">लोकेशन बटन दबाने पर ब्राउज़र अनुमति माँगेगा। लोकेशन तभी मिलेगी जब आप अनुमति देंगे और साइट HTTPS पर खुली होगी।</p>
-</div></div></section>
-<section class="section wrap"><h2>लोकप्रिय सेवाएँ</h2><div class="chips" id="categories"><button class="chip active" onclick="pickCategory('',this)">सभी</button><button class="chip" onclick="pickCategory('प्लंबर',this)">प्लंबर</button><button class="chip" onclick="pickCategory('इलेक्ट्रीशियन',this)">इलेक्ट्रीशियन</button><button class="chip" onclick="pickCategory('बढ़ई',this)">बढ़ई</button><button class="chip" onclick="pickCategory('AC / फ्रिज रिपेयर',this)">AC / फ्रिज</button><button class="chip" onclick="pickCategory('पेंटर',this)">पेंटर</button><button class="chip" onclick="pickCategory('क्लीनिंग',this)">क्लीनिंग</button></div>
-<h2 style="margin-top:26px">आपके लिए सर्विस प्रोवाइडर</h2><p class="note">नीचे दिए गए प्रोफाइल केवल नमूने हैं, असली प्रोवाइडर नहीं।</p><div class="cards" id="providers"></div><p id="empty" class="note hidden">इस खोज के लिए अभी कोई नमूना प्रोवाइडर नहीं मिला।</p></section>
-<section class="section wrap"><div class="info"><h2>सर्विस प्रोवाइडर हैं?</h2><p>अपनी प्रोफाइल बनाएँ, सेवा और काम का इलाका जोड़ें। एडमिन की जाँच और मंजूरी के बाद ही आपकी प्रोफाइल ग्राहकों को दिखाई जाएगी।</p><button onclick="openModal('providerRegister')">प्रोवाइडर रजिस्ट्रेशन</button></div></section>
-<footer><div class="wrap">Anchal Sewa · ग्राहक और स्थानीय सर्विस प्रोवाइडर को जोड़ने का मंच<br><span class="note">यह अभी वेबसाइट का फ्रंटएंड नमूना है। असली Google/ईमेल लॉगिन, अकाउंट, डेटाबेस, बुकिंग रूटिंग, रिव्यू, एडमिन अप्रूवल और फोन नंबर की गोपनीयता लागू करने के लिए सुरक्षित बैकएंड जोड़ना जरूरी है।</span></div></footer>
-<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">लॉगिन</h2><button class="close" onclick="closeModal()">बंद करें</button></div><div id="modalBody"></div></div></div>
+
 <script>
-const sample=[
-{name:"रहीम प्लंबर सर्विस",service:"प्लंबर",area:"उदाहरण: Barpeta, Assam",rating:"4.8",reviews:26,desc:"पाइप लीकेज, नल और बाथरूम रिपेयर",verified:false},
-{name:"अमित इलेक्ट्रिकल वर्क्स",service:"इलेक्ट्रीशियन",area:"उदाहरण: Guwahati, Assam",rating:"4.7",reviews:18,desc:"घर की वायरिंग, पंखा और लाइट फिटिंग",verified:false},
-{name:"नूर AC केयर",service:"AC / फ्रिज रिपेयर",area:"उदाहरण: Nalbari, Assam",rating:"4.9",reviews:31,desc:"AC सर्विस और फ्रिज रिपेयर",verified:false},
-{name:"दीपक कारपेंटर",service:"बढ़ई",area:"उदाहरण: Barpeta, Assam",rating:"4.6",reviews:12,desc:"दरवाजे, अलमारी और फर्नीचर रिपेयर",verified:false},
-{name:"साफ-सुथरा क्लीनिंग",service:"क्लीनिंग",area:"उदाहरण: Guwahati, Assam",rating:"4.5",reviews:9,desc:"घर और ऑफिस की सफाई",verified:false},
-{name:"राज पेंटिंग सर्विस",service:"पेंटर",area:"उदाहरण: Nalbari, Assam",rating:"4.7",reviews:15,desc:"घर के अंदर और बाहर पेंटिंग",verified:false}
-];
-let chosen="";
-function render(list=sample){const box=document.getElementById('providers');box.innerHTML='';list.forEach((p,i)=>{const d=document.createElement('article');d.className='provider';d.innerHTML=`<span class="tag">${p.service}</span><h3>${p.name}</h3><div class="rating">★ ${p.rating} <span class="note">(${p.reviews} नमूना रिव्यू)</span></div><p>${p.desc}</p><p class="note">${p.area}</p><p class="note">फोन नंबर: <b>छिपा हुआ</b> · प्रोवाइडर की अनुमति के बिना साझा नहीं होगा</p><button onclick="profile(${i})">प्रोफाइल देखें</button> <button class="secondary" onclick="booking(${i})">बुकिंग करें</button>`;box.appendChild(d)});document.getElementById('empty').classList.toggle('hidden',list.length>0)}
-function searchProviders(){const s=document.getElementById('service').value.toLowerCase();const st=document.getElementById('state').value.trim().toLowerCase();const di=document.getElementById('district').value.trim().toLowerCase();const pin=document.getElementById('pin').value.trim();if(pin&&(!/^\d{6}$/.test(pin))){alert('कृपया सही 6 अंकों का PIN कोड लिखें।');return}let list=sample.filter(p=>(!s||p.service.toLowerCase()===s)&&(!st||p.area.toLowerCase().includes(st))&&(!di||p.area.toLowerCase().includes(di)));render(list);document.getElementById('providers').scrollIntoView({behavior:'smooth'});if(pin)document.getElementById('locationStatus').textContent='PIN कोड दर्ज हुआ। यह नमूना साइट है; असली PIN-आधारित खोज डेटाबेस जुड़ने के बाद काम करेगी।'}
-function pickCategory(v,b){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('service').value=v;searchProviders()}
-function clearSearch(){['state','district','pin'].forEach(id=>document.getElementById(id).value='');document.getElementById('service').value='';render();document.getElementById('locationStatus').textContent='खोज रीसेट हो गई।'}
-function useLocation(){const out=document.getElementById('locationStatus');if(!navigator.geolocation){out.textContent='आपके ब्राउज़र में लोकेशन सुविधा उपलब्ध नहीं है।';return}out.textContent='लोकेशन की अनुमति का इंतज़ार है…';navigator.geolocation.getCurrentPosition(pos=>{out.textContent=`आपकी लोकेशन मिली (अक्षांश ${pos.coords.latitude.toFixed(3)}, देशांतर ${pos.coords.longitude.toFixed(3)})। असली आसपास की खोज के लिए प्रोवाइडर लोकेशन डेटाबेस से जोड़नी होगी।`},err=>{out.textContent='लोकेशन नहीं मिली। ब्राउज़र में अनुमति दें और GPS चालू रखें।'}, {enableHighAccuracy:true,timeout:10000})}
-function openModal(type){const m=document.getElementById('modal'),t=document.getElementById('modalTitle'),b=document.getElementById('modalBody');m.classList.remove('hidden');let title='',body='';if(type==='customerLogin'){title='ग्राहक लॉगिन';body=`<p>खोज और बुकिंग के लिए लॉगिन आवश्यक होगा।</p><button class="secondary" onclick="demoNotice()">Google से जारी रखें</button><p class="note">Google OAuth अभी जोड़ा नहीं गया है।</p><div class="field"><label>ईमेल</label><input type="email" placeholder="आपका ईमेल"></div><div class="field"><label>पासवर्ड</label><input type="password" placeholder="पासवर्ड"></div><button onclick="demoNotice()">ईमेल से लॉगिन</button>`}else if(type==='providerLogin'){title='प्रोवाइडर लॉगिन';body=`<div class="field"><label>ईमेल</label><input type="email" placeholder="प्रोवाइडर ईमेल"></div><div class="field"><label>पासवर्ड</label><input type="password" placeholder="पासवर्ड"></div><button onclick="demoNotice()">लॉगिन</button>`}else{title='सर्विस प्रोवाइडर रजिस्ट्रेशन';body=`<div class="formgrid"><div class="field"><label>पूरा नाम</label><input placeholder="नाम"></div><div class="field"><label>ईमेल</label><input type="email" placeholder="ईमेल"></div><div class="field"><label>मोबाइल नंबर</label><input placeholder="मोबाइल नंबर"></div><div class="field"><label>मुख्य सेवा</label><select><option>प्लंबर</option><option>इलेक्ट्रीशियन</option><option>बढ़ई</option><option>AC / फ्रिज रिपेयर</option><option>पेंटर</option><option>क्लीनिंग</option></select></div><div class="field"><label>राज्य</label><input placeholder="राज्य"></div><div class="field"><label>जिला</label><input placeholder="जिला"></div><div class="field"><label>PIN कोड</label><input placeholder="6 अंकों का PIN"></div><div class="field"><label>काम का अनुभव</label><input placeholder="जैसे 5 साल"></div><div class="field full"><label>काम का विवरण</label><textarea rows="3" placeholder="अपनी सेवाओं के बारे में लिखें"></textarea></div></div><button onclick="demoNotice()">रजिस्ट्रेशन भेजें</button><p class="note">यह फॉर्म अभी नमूना है; डेटा सेव नहीं होगा। असली रजिस्ट्रेशन और एडमिन मंजूरी बैकएंड के बाद चालू होंगे।</p>`}t.textContent=title;b.innerHTML=body}
-function closeModal(){document.getElementById('modal').classList.add('hidden')}
-function demoNotice(){alert('यह अभी वेबसाइट का नमूना है। असली लॉगिन, रजिस्ट्रेशन और बुकिंग चालू करने के लिए बैकएंड जोड़ना बाकी है।')}
-function profile(i){const p=sample[i];alert(`${p.name}\\nसेवा: ${p.service}\\nरेटिंग: ${p.rating}/5 (${p.reviews} नमूना रिव्यू)\\n${p.desc}\\nफोन नंबर निजी रखा गया है।\\n\\nयह डेमो प्रोफाइल है; असली रिव्यू और प्रोवाइडर विवरण डेटाबेस से आएँगे।`)}
-function booking(i){const p=sample[i];if(!confirm(`${p.name} को बुकिंग अनुरोध भेजने का नमूना देखें?`))return;alert('डेमो: बुकिंग चुने हुए प्रोवाइडर को भेजी जानी चाहिए। असली बुकिंग सेव और प्रोवाइडर तक पहुँचाने के लिए लॉगिन व बैकएंड जरूरी है।')}
-render();
+  // Anchal Sewa Supabase public project configuration
+  const SUPABASE_URL = "https://sroyjcltecpgkljgsaqd.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_7FoWvL6U44ntp5bD4Jmq7g_GPVSMJvd";
+
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  async function googleLogin() {
+    const button = document.getElementById("googleButton");
+    const message = document.getElementById("loginMessage");
+    button.disabled = true;
+    message.textContent = "Google Login खोला जा रहा है...";
+    try {
+      const { error } = await supabaseClient.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: window.location.origin + window.location.pathname
+        }
+      });
+      if (error) {
+        message.textContent = "Google Login में समस्या: " + error.message;
+        button.disabled = false;
+      }
+    } catch (error) {
+      message.textContent = "लॉगिन में समस्या: " + error.message;
+      button.disabled = false;
+    }
+  }
+
+  async function checkLogin() {
+    const { data, error } = await supabaseClient.auth.getSession();
+    const status = document.getElementById("authStatus");
+    if (error) {
+      status.textContent = "लॉगिन स्थिति जाँचने में समस्या: " + error.message;
+      return;
+    }
+    if (data.session && data.session.user) {
+      const user = data.session.user;
+      status.textContent = "लॉगिन है: " + (user.email || "Google अकाउंट");
+      const actions = document.querySelector(".nav-actions");
+      actions.innerHTML = '<button class="secondary" onclick="signOut()">लॉगआउट</button>';
+      closeLogin();
+    } else {
+      status.textContent = "";
+    }
+  }
+
+  async function signOut() {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) {
+      alert("लॉगआउट में समस्या: " + error.message);
+      return;
+    }
+    window.location.reload();
+  }
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    if (session && session.user) {
+      document.getElementById("authStatus").textContent =
+        "लॉगिन है: " + (session.user.email || "Google अकाउंट");
+      closeLogin();
+    }
+  });
+
+  function openLogin() {
+    document.getElementById("loginModal").classList.remove("hidden");
+  }
+  function closeLogin() {
+    document.getElementById("loginModal").classList.add("hidden");
+  }
+  function openProviderInfo() {
+    alert("प्रोवाइडर रजिस्ट्रेशन और एडमिन अप्रूवल का बैकएंड अभी इस पेज से जुड़ा नहीं है।");
+  }
+  function bookingNotice() {
+    alert("यह अभी डेमो सूची है। असली बुकिंग और प्रोवाइडर तक अनुरोध पहुँचाने की सुविधा अभी जोड़नी बाकी है।");
+  }
+  function searchProviders() {
+    const service = document.getElementById("serviceSearch").value.trim().toLowerCase();
+    const area = document.getElementById("areaSearch").value.trim().toLowerCase();
+    const cards = [...document.querySelectorAll("#providerCards .card")];
+    let visible = 0;
+    cards.forEach(card => {
+      const serviceMatch = !service || card.dataset.service.includes(service);
+      const areaMatch = !area || card.dataset.area.includes(area);
+      const show = serviceMatch && areaMatch;
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    document.getElementById("noResults").style.display = visible ? "none" : "block";
+    document.getElementById("searchMessage").textContent =
+      visible + " डेमो सेवा मिलीं।";
+  }
+
+  checkLogin();
 </script>
-</body></html>
+</body>
+</html>
