@@ -2,53 +2,90 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anchal Sewa Google Login</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-body{font-family:Arial;background:#f1f5f9;padding:25px}
-.box{max-width:400px;margin:60px auto;padding:25px;background:white;border-radius:14px;text-align:center;box-shadow:0 4px 18px #0001}
-button{width:100%;padding:15px;margin-top:20px;border:0;border-radius:8px;background:#087443;color:white;font-size:17px}
-#message{margin-top:20px;overflow-wrap:anywhere}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anchal Sewa - Google Login</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      padding: 25px;
+    }
+    .box {
+      max-width: 400px;
+      margin: 60px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 4px 18px #0001;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 15px;
+      border: 0;
+      border-radius: 8px;
+      background: #087443;
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    #message { margin-top: 20px; overflow-wrap: anywhere; }
+  </style>
 </head>
 <body>
-<div class="box">
-<h2>Anchal Sewa</h2>
-<p>अपने Google अकाउंट से लॉगिन करें</p>
-<button onclick="googleLogin()">Continue with Google</button>
-<button onclick="logout()" style="background:#475569">Logout</button>
-<div id="message">Google Login के लिए तैयार</div>
-</div>
-<script>
-const client=window.supabase.createClient(
-"https://sroyjcltecpgkljgsaqd.supabase.co",
-"sb_publishable_7FoWvL6U44ntp5bD4Jmq7g_GPVSMJvd"
-);
+  <div class="box">
+    <h2>Anchal Sewa</h2>
+    <p>अपने Google अकाउंट से लॉगिन करें</p>
+    <button onclick="googleLogin()">Continue with Google</button>
+    <button onclick="logout()" style="background:#475569">Logout</button>
+    <div id="message">Google Login के लिए तैयार</div>
+  </div>
 
-async function googleLogin(){
-document.getElementById("message").textContent="Google खोला जा रहा है...";
-const {error}=await client.auth.signInWithOAuth({
-provider:"google",
-options:{
-redirectTo:window.location.origin+window.location.pathname
-}
-});
-if(error) document.getElementById("message").textContent=error.message;
-}
+  <script>
+    const client = window.supabase.createClient(
+      "https://sroyjcltecpgkljgsaqd.supabase.co",
+      "sb_publishable_7FoWvL6U44ntp5bD4Jmq7g_GPVSMJvd"
+    );
 
-async function logout(){
-const {error}=await client.auth.signOut();
-document.getElementById("message").textContent=error?"Error: "+error.message:"Logout सफल";
-}
+    async function googleLogin() {
+      document.getElementById("message").textContent =
+        "Google खोला जा रहा है...";
 
-async function checkLogin(){
-const {data,error}=await client.auth.getSession();
-if(error) document.getElementById("message").textContent=error.message;
-else if(data.session) document.getElementById("message").textContent="Google Login सफल: "+data.session.user.email;
-}
-checkLogin();
-</script>
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: window.location.origin + window.location.pathname
+        }
+      });
+
+      if (error) {
+        document.getElementById("message").textContent =
+          "Error: " + error.message;
+      }
+    }
+
+    async function logout() {
+      const { error } = await client.auth.signOut();
+      document.getElementById("message").textContent =
+        error ? error.message : "Logout सफल";
+    }
+
+    async function checkLogin() {
+      const { data, error } = await client.auth.getSession();
+
+      if (error) {
+        document.getElementById("message").textContent = error.message;
+      } else if (data.session) {
+        document.getElementById("message").textContent =
+          "Google Login सफल: " + data.session.user.email;
+      }
+    }
+
+    checkLogin();
+  </script>
 </body>
 </html>
+
